@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshCut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#006d65;--t:#e2f5ef;--glow:#80eacd">
+  <header>
+    <nav><b><i>⇄</i>MeshCut</b><span>NETWORK OPTIMIZATION</span></nav>
+    <h1>Find the bottleneck</h1>
+    <p>Route traffic through a directed network and see which links limit its throughput.</p>
+  </header>
+  <main>
+    <aside><h2>Network links</h2>
+<label>From · To · Capacity<textarea id="data" rows="10" spellcheck="false"></textarea></label>
+<small>One link per line. Use 1–6 letters, digits, dashes or underscores per ID.</small>
+<div class="pair"><label>Source<input id="src" maxlength="6"></label><label>Sink<input id="dst" maxlength="6"></label></div>
+<button class="primary" id="go">Compute max flow →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Flow network</h2><span class="badge" id="status"></span></div>
+<div class="scroll" id="plot"></div>
+<small>Labels show flow / capacity. Red marks the final cut. Teal highlights a replay path.</small>
+<article id="detail"></article>
+<div class="row"><button id="prev">← Back</button><b id="step"></b><button id="next">Next →</button></div>
+<input type="range" id="slider" min="0" aria-label="Replay flow">
+<h2>Link utilization</h2><div class="scroll" id="links"></div>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 MeshCut</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
